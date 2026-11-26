@@ -13,11 +13,7 @@ import {
   Maximize2,
   Minimize2,
   ArrowRight,
-  Sparkles,
   Compass,
-  Layers,
-  ArrowUpRight,
-  CheckCircle2,
 } from "lucide-react";
 
 interface MaterialSpec {

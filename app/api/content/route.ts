@@ -17,12 +17,12 @@ function getSettings() {
     }
     const raw = fs.readFileSync(SETTINGS_FILE, "utf8");
     return JSON.parse(raw);
-  } catch (e) {
+  } catch {
     return studioInfo;
   }
 }
 
-function saveSettings(data: any) {
+function saveSettings(data: typeof studioInfo) {
   if (!fs.existsSync(DATA_DIR)) {
     fs.mkdirSync(DATA_DIR, { recursive: true });
   }
@@ -36,11 +36,12 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
+    const body = (await req.json()) as typeof studioInfo;
     saveSettings(body);
     return NextResponse.json({ success: true, message: "Settings saved successfully", settings: body });
-  } catch (err: any) {
-    return NextResponse.json({ success: false, error: err.message }, { status: 500 });
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : "Failed to save settings";
+    return NextResponse.json({ success: false, error: message }, { status: 500 });
   }
 }
 

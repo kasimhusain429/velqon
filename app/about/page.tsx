@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Compass, Shield, Award, Sparkles } from "lucide-react";
+import { ArrowUpRight, Compass, Shield, Award } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import AwardsTicker from "../components/AwardsTicker";
-import { teamMembers, studioInfo } from "@/lib/data";
+import { teamMembers } from "@/lib/data";
 
 export const metadata = {
   title: "About The Studio",

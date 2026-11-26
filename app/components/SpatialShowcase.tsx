@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import Interactive3DExplorer from "./Interactive3DExplorer";
-import { Box, Film, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 
 export default function SpatialShowcase() {
   return (

@@ -6,7 +6,7 @@ import FeaturedProjects from "./components/FeaturedProjects";
 import ServicesPreview from "./components/ServicesPreview";
 import Footer from "./components/Footer";
 import Link from "next/link";
-import { ArrowUpRight, MessageCircle, Sparkles } from "lucide-react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { studioInfo } from "@/lib/data";
 
 export default function Home() {

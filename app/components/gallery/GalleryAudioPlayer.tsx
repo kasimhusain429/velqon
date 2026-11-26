@@ -1,44 +1,62 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Volume2, VolumeX } from "lucide-react";
 
-export default function GalleryAudioPlayer() {
+interface Props {
+  embedded?: boolean;
+}
+
+export default function GalleryAudioPlayer({ embedded = false }: Props) {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    const audio = new Audio("/audio/bg.mp3");
-    audio.loop = true;
-    audio.volume = 0.35;
-    audioRef.current = audio;
-
     return () => {
-      audio.pause();
-      audio.currentTime = 0;
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current.currentTime = 0;
+        audioRef.current = null;
+      }
     };
   }, []);
 
   const toggleAudio = () => {
-    if (!audioRef.current) return;
+    if (!audioRef.current) {
+      const audio = new Audio();
+      audio.preload = "none";
+      audio.src = "/audio/bg.mp3";
+      audio.loop = true;
+      audio.volume = 0.35;
+      audioRef.current = audio;
+    }
+
     if (isPlaying) {
       audioRef.current.pause();
       setIsPlaying(false);
     } else {
-      audioRef.current.play().then(() => {
-        setIsPlaying(true);
-      }).catch((e) => {
-        console.warn("Audio autoplay blocked by browser policy:", e);
-      });
+      audioRef.current
+        .play()
+        .then(() => {
+          setIsPlaying(true);
+        })
+        .catch(() => {
+          setIsPlaying(false);
+        });
     }
   };
 
   return (
-    <div className="fixed bottom-6 right-4 sm:right-8 md:right-12 z-40 flex items-center gap-3 text-xs font-mono text-white/70 select-none bg-[#0c0c10]/80 border border-white/10 backdrop-blur-md px-3 py-1.5 rounded-full shadow-lg">
-      {/* Audio Visualizer Button */}
+    <div
+      className={`${
+        embedded
+          ? "relative z-40 pointer-events-auto"
+          : "fixed bottom-6 right-4 sm:right-8 md:right-12 z-40"
+      } flex items-center gap-3 text-xs font-mono text-white/70 select-none bg-[#0c0c10]/85 border border-white/10 backdrop-blur-md px-3 py-1.5 sm:py-2 rounded-full shadow-lg`}
+    >
       <button
         onClick={toggleAudio}
         aria-label="Toggle experience audio"
+        aria-pressed={isPlaying}
         className="flex items-center gap-2 transition-colors cursor-pointer group hover:text-white"
         title={isPlaying ? "Mute Gallery Soundtrack" : "Play Gallery Soundtrack"}
       >
@@ -72,4 +90,3 @@ export default function GalleryAudioPlayer() {
     </div>
   );
 }
-

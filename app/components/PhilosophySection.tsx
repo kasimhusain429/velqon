@@ -31,22 +31,22 @@ export default function PhilosophySection() {
               At VELQON, we believe that genuine luxury is never loud. It lives in the exact alignment of a shadow gap, the weight of solid Roman travertine beneath barefoot footsteps, and the way afternoon daylight is sculpted as it enters a room.
             </p>
 
-            <div className="grid grid-cols-3 gap-6 pt-6 border-t border-white/10">
+            <div className="grid grid-cols-3 gap-3 sm:gap-6 pt-6 border-t border-white/10">
               <div>
-                <span className="font-serif text-3xl md:text-4xl text-[#fafafa] block">150+</span>
-                <span className="text-[10px] tracking-[0.2em] text-[#8c8c94] uppercase mt-1 block font-mono">
+                <span className="font-serif text-2xl sm:text-3xl md:text-4xl text-[#fafafa] block">150+</span>
+                <span className="text-[9px] sm:text-[10px] tracking-[0.12em] sm:tracking-[0.2em] text-[#8c8c94] uppercase mt-1 block font-mono">
                   Residences Delivered
                 </span>
               </div>
               <div>
-                <span className="font-serif text-3xl md:text-4xl text-[#fafafa] block">18</span>
-                <span className="text-[10px] tracking-[0.2em] text-[#8c8c94] uppercase mt-1 block font-mono">
+                <span className="font-serif text-2xl sm:text-3xl md:text-4xl text-[#fafafa] block">18</span>
+                <span className="text-[9px] sm:text-[10px] tracking-[0.12em] sm:tracking-[0.2em] text-[#8c8c94] uppercase mt-1 block font-mono">
                   Design Awards
                 </span>
               </div>
               <div>
-                <span className="font-serif text-3xl md:text-4xl text-[#fafafa] block">0.5mm</span>
-                <span className="text-[10px] tracking-[0.2em] text-[#8c8c94] uppercase mt-1 block font-mono">
+                <span className="font-serif text-2xl sm:text-3xl md:text-4xl text-[#fafafa] block">0.5mm</span>
+                <span className="text-[9px] sm:text-[10px] tracking-[0.12em] sm:tracking-[0.2em] text-[#8c8c94] uppercase mt-1 block font-mono">
                   Joinery Tolerance
                 </span>
               </div>
@@ -73,15 +73,15 @@ export default function PhilosophySection() {
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-              <div className="absolute bottom-8 left-8 right-8 space-y-2">
-                <span className="text-[9px] tracking-[0.3em] text-[#c5a880] uppercase font-mono block">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-transparent" />
+              <div className="absolute bottom-5 sm:bottom-8 left-5 sm:left-8 right-5 sm:right-8 space-y-2">
+                <span className="text-[9px] tracking-[0.3em] text-[#c5a880] uppercase font-mono block drop-shadow-sm">
                   Atelier Focus · Dubai
                 </span>
-                <p className="font-serif text-xl md:text-2xl text-[#fafafa] leading-snug">
+                <p className="font-serif text-lg sm:text-xl md:text-2xl text-[#fafafa] leading-snug drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
                   &ldquo;A house is not a machine for living; it is an instrument of quietude.&rdquo;
                 </p>
-                <span className="text-[10.5px] text-[#a3a3a8] tracking-widest block font-light">
+                <span className="text-[10.5px] text-[#d4d4d8] tracking-widest block font-light">
                   — Tariq Al-Mansoor, Principal Architect
                 </span>
               </div>

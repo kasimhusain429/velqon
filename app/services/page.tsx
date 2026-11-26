@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Check, Sparkles } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { servicesData, studioInfo } from "@/lib/data";
+import { servicesData } from "@/lib/data";
 
 export const metadata = {
   title: "Services & Architectural Capabilities",

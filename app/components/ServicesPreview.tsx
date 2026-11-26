@@ -42,11 +42,11 @@ export default function ServicesPreview() {
               className="group p-8 md:p-10 bg-[#0c0c10] border border-white/[0.08] hover:border-[#c5a880]/50 transition-all duration-400 rounded-[2px] shadow-xl hover:-translate-y-1 hover:shadow-[0_15px_40px_rgba(0,0,0,0.7)] flex flex-col justify-between"
             >
               <div className="space-y-6">
-                <div className="flex items-center justify-between border-b border-white/[0.06] pb-4">
-                  <span className="font-serif text-3xl text-[#c5a880] font-normal">
+                <div className="flex items-start justify-between gap-4 border-b border-white/[0.06] pb-4">
+                  <span className="font-serif text-3xl text-[#c5a880] font-normal shrink-0 leading-none">
                     {svc.number}
                   </span>
-                  <span className="text-[10px] tracking-[0.2em] text-[#8c8c94] uppercase font-mono">
+                  <span className="text-[10px] tracking-[0.2em] text-[#8c8c94] uppercase font-mono text-right leading-relaxed">
                     {svc.timeline}
                   </span>
                 </div>

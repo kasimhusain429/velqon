@@ -48,7 +48,7 @@ export interface RoomData {
   quote: string;
   image: string;
   textAlign: "left" | "right";
-  hotspots: any[];
+  hotspots: Hotspot[];
 }
 
 export interface FloorInfo {

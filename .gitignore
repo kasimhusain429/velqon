@@ -22,13 +22,36 @@
 
 # misc
 .DS_Store
+Thumbs.db
+Desktop.ini
 *.pem
 
-# debug
+# editor / IDE
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# debug & logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+
+# playwright & test artifacts
+.playwright-mcp/
+/playwright-report/
+/test-results/
+/playwright/.cache/
+/blob-report/
+
+# local scratch, temp & unpushed root reference media/docs
+scratch_*
+*.tmp
+*.bak
+/*.png
+/*.mp4
+/*.pdf
 
 # env files (can opt-in for committing if needed)
 .env*

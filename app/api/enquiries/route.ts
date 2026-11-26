@@ -68,9 +68,10 @@ export async function POST(req: Request) {
       message: "Enquiry submitted successfully",
       enquiry: newEnquiry,
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : "Failed to process enquiry";
     return NextResponse.json(
-      { success: false, error: err.message || "Failed to process enquiry" },
+      { success: false, error: message },
       { status: 500 }
     );
   }
@@ -101,8 +102,9 @@ export async function PATCH(req: Request) {
     saveEnquiries(current);
 
     return NextResponse.json({ success: true, enquiry: current[idx] });
-  } catch (err: any) {
-    return NextResponse.json({ success: false, error: err.message }, { status: 500 });
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : "Failed to update enquiry";
+    return NextResponse.json({ success: false, error: message }, { status: 500 });
   }
 }
 
@@ -120,8 +122,9 @@ export async function DELETE(req: Request) {
     saveEnquiries(filtered);
 
     return NextResponse.json({ success: true, message: "Enquiry deleted" });
-  } catch (err: any) {
-    return NextResponse.json({ success: false, error: err.message }, { status: 500 });
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : "Failed to delete enquiry";
+    return NextResponse.json({ success: false, error: message }, { status: 500 });
   }
 }
 

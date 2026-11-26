@@ -12,9 +12,8 @@ import {
   ArrowUpRight,
   Compass,
   Armchair,
-  BookOpen,
 } from "lucide-react";
-import { galleryRooms, GalleryRoom, floorsData, FloorInfo } from "@/lib/data";
+import { galleryRooms, GalleryRoom, floorsData } from "@/lib/data";
 import LocationsModal from "./gallery/LocationsModal";
 import MaterialLibraryModal from "./gallery/MaterialLibraryModal";
 

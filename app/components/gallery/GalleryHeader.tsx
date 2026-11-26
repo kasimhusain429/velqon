@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Layers, Menu, X, MessageCircle } from "lucide-react";
+import { Layers, Menu, X } from "lucide-react";
 import { useState } from "react";
 
 interface Props {

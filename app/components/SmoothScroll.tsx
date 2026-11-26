@@ -9,7 +9,15 @@ declare global {
   }
 }
 
-export function lenisScrollTo(target: number | HTMLElement | string, options?: any) {
+export interface LenisScrollOptions {
+  offset?: number;
+  immediate?: boolean;
+  lock?: boolean;
+  force?: boolean;
+  duration?: number;
+}
+
+export function lenisScrollTo(target: number | HTMLElement | string, options?: LenisScrollOptions) {
   if (typeof window !== "undefined" && window.__lenis) {
     window.__lenis.scrollTo(target, options);
   } else if (typeof window !== "undefined") {
@@ -35,12 +43,16 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
 
     window.__lenis = lenis;
 
+    let rafId = 0;
+    let disposed = false;
+
     function raf(time: number) {
+      if (disposed) return;
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
     }
 
-    const rafId = requestAnimationFrame(raf);
+    rafId = requestAnimationFrame(raf);
 
     // Auto-recalculate scroll boundaries whenever DOM height changes (dynamic walkthrough / modals)
     const resizeObserver = new ResizeObserver(() => {
@@ -54,6 +66,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     window.addEventListener("resize", handleResize);
 
     return () => {
+      disposed = true;
       cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
       window.removeEventListener("resize", handleResize);

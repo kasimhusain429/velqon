@@ -80,8 +80,8 @@ function ContactForm() {
       } else {
         setErrorMsg(data.error || "Failed to submit enquiry. Please try again.");
       }
-    } catch (err: any) {
-      setErrorMsg(err.message || "Network error. Please try again.");
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof Error ? err.message : "Network error. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -393,27 +393,40 @@ export default function ContactPage() {
               </div>
 
               {/* Styled Interactive Google Maps Integration */}
-              <div className="rounded-sm overflow-hidden border border-white/10 shadow-2xl relative">
-                <div className="bg-[#141418] px-4 py-2.5 flex items-center justify-between text-[10px] text-[#737373] tracking-widest uppercase border-b border-white/5">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    <span>Dubai Studio Location</span>
+              <div className="rounded-sm overflow-hidden border border-white/10 shadow-2xl relative bg-[#101014]">
+                <div className="bg-[#141418] px-4 py-2.5 flex items-center justify-between gap-2 text-[10px] text-[#8c8c94] tracking-widest uppercase border-b border-white/5">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                    <span className="truncate">Dubai Studio Location</span>
                   </div>
-                  <span>Al Quoz 1 · Alserkal</span>
+                  <span className="shrink-0">Al Quoz 1 · Alserkal</span>
                 </div>
-                <iframe
-                  title="VELQON Dubai Studio Location"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14444.606230784966!2d55.225725!3d25.13897!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f6a2b8e3923bb%3A0x633d262d0577db19!2sAlserkal%20Avenue!5e0!3m2!1sen!2sae!4v1700000000000!5m2!1sen!2sae"
-                  width="100%"
-                  height="280"
-                  style={{
-                    border: 0,
-                    filter: "grayscale(100%) invert(92%) contrast(85%)",
-                  }}
-                  allowFullScreen={false}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
+                <div className="relative w-full h-[260px] bg-[#0e0e12]">
+                  <iframe
+                    title="VELQON Dubai Studio Location"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14444.606230784966!2d55.225725!3d25.13897!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f6a2b8e3923bb%3A0x633d262d0577db19!2sAlserkal%20Avenue!5e0!3m2!1sen!2sae!4v1700000000000!5m2!1sen!2sae"
+                    width="100%"
+                    height="260"
+                    className="relative z-10 w-full h-full"
+                    style={{
+                      border: 0,
+                      filter: "grayscale(100%) invert(92%) contrast(85%)",
+                    }}
+                    allowFullScreen={false}
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </div>
+                <div className="bg-[#141418] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono border-t border-white/5">
+                  <span className="text-[#8c8c94]">25.1389° N, 55.2257° E</span>
+                  <a
+                    href="https://maps.google.com/?q=Alserkal+Avenue+Al+Quoz+Dubai"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#c5a880] hover:text-[#e4ceb0] uppercase tracking-wider transition-colors"
+                  >
+                    Open in Google Maps →
+                  </a>
+                </div>
               </div>
             </div>
           </div>

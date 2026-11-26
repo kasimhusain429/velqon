@@ -1,7 +1,8 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Check, MapPin, Calendar, Maximize2, Clock, User } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import { projectsData } from "@/lib/data";
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: Props) {
   };
 }
 
-export default async function ProjectDetailPage({ params }: Props) {
+async function ProjectDetailContent({ params }: Props) {
   const { slug } = await params;
   const project = projectsData.find((p) => p.slug === slug);
 
@@ -35,15 +36,12 @@ export default async function ProjectDetailPage({ params }: Props) {
     notFound();
   }
 
-  // Related projects
   const related = projectsData.filter((p) => p.slug !== slug).slice(0, 2);
 
   return (
-    <main className="min-h-screen bg-[#08080a] text-[#fafafa]">
-      <Navbar />
-
+    <>
       {/* Hero Cover Banner */}
-      <section className="relative w-full h-[70vh] min-h-[550px] overflow-hidden">
+      <section className="relative w-full h-[70vh] min-h-[520px] overflow-hidden">
         <Image
           src={project.coverImage}
           alt={project.title}
@@ -52,27 +50,29 @@ export default async function ProjectDetailPage({ params }: Props) {
           className="object-cover"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#08080a] via-black/40 to-black/60" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#08080a] via-black/55 to-black/65" />
 
         {/* Back Link */}
-        <div className="absolute top-28 left-6 md:left-16 z-20">
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/60 border border-white/15 text-xs text-[#fafafa] hover:text-[#c5a880] backdrop-blur-md transition-colors"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to All Projects</span>
-          </Link>
+        <div className="absolute top-24 sm:top-28 left-0 right-0 z-20">
+          <div className="velqon-container">
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/60 border border-white/15 text-xs text-[#fafafa] hover:text-[#c5a880] backdrop-blur-md transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Back to All Projects</span>
+            </Link>
+          </div>
         </div>
 
         {/* Hero Title Info */}
-        <div className="absolute bottom-12 left-0 right-0 z-20">
+        <div className="absolute bottom-10 sm:bottom-12 left-0 right-0 z-20">
           <div className="velqon-container space-y-4">
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <span className="px-3 py-1 text-[9px] tracking-[0.25em] uppercase rounded-full bg-[#c5a880]/20 border border-[#c5a880]/40 text-[#c5a880]">
                 {project.category}
               </span>
-              <span className="text-xs text-[#a3a3a3] tracking-widest font-mono">
+              <span className="text-xs text-[#d4d4d8] tracking-widest font-mono drop-shadow-sm">
                 {project.location} · {project.year}
               </span>
             </div>
@@ -121,7 +121,7 @@ export default async function ProjectDetailPage({ params }: Props) {
       </section>
 
       {/* Narrative & Concept */}
-      <section className="py-24 border-b border-white/[0.06]">
+      <section className="py-20 sm:py-24 border-b border-white/[0.06]">
         <div className="velqon-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
             <div className="lg:col-span-5 space-y-4">
@@ -153,18 +153,18 @@ export default async function ProjectDetailPage({ params }: Props) {
             </h3>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6">
             {project.materials.map((mat) => (
               <div
                 key={mat.name}
-                className="p-5 bg-[#08080a] border border-white/[0.06] rounded-sm space-y-3"
+                className="p-3.5 sm:p-5 bg-[#08080a] border border-white/[0.06] rounded-sm space-y-3"
               >
                 <div
                   className="w-full h-12 rounded border border-white/10"
                   style={{ backgroundColor: mat.color }}
                 />
                 <div>
-                  <h4 className="font-serif text-base text-[#fafafa]">{mat.name}</h4>
+                  <h4 className="font-serif text-sm sm:text-base text-[#fafafa]">{mat.name}</h4>
                   <p className="text-[10px] text-[#737373] uppercase tracking-wider">
                     {mat.type}
                   </p>
@@ -176,9 +176,9 @@ export default async function ProjectDetailPage({ params }: Props) {
       </section>
 
       {/* Multi-Image Gallery */}
-      <section className="py-24 border-b border-white/[0.06]">
+      <section className="py-20 sm:py-24 border-b border-white/[0.06]">
         <div className="velqon-container space-y-12">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-[10px] tracking-[0.3em] text-[#737373] uppercase">
               Project Gallery ({project.gallery.length} Plates)
             </span>
@@ -187,12 +187,12 @@ export default async function ProjectDetailPage({ params }: Props) {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {project.gallery.map((img, i) => (
               <div
                 key={i}
                 className={`relative rounded-sm overflow-hidden border border-white/10 shadow-2xl ${
-                  i === 0 ? "md:col-span-2 aspect-[21/9]" : "aspect-[16/11]"
+                  i === 0 ? "md:col-span-2 aspect-[16/10] sm:aspect-[21/9]" : "aspect-[16/11]"
                 }`}
               >
                 <Image
@@ -209,7 +209,7 @@ export default async function ProjectDetailPage({ params }: Props) {
       </section>
 
       {/* Commission Inquiry Section */}
-      <section className="py-24 bg-[#0c0c10] text-center border-b border-white/[0.06]">
+      <section className="py-20 sm:py-24 bg-[#0c0c10] text-center border-b border-white/[0.06]">
         <div className="velqon-container max-w-2xl space-y-6">
           <span className="text-[10px] tracking-[0.35em] text-[#c5a880] uppercase">
             Start Your Commission
@@ -233,9 +233,9 @@ export default async function ProjectDetailPage({ params }: Props) {
       </section>
 
       {/* Related Projects */}
-      <section className="py-24">
+      <section className="py-20 sm:py-24">
         <div className="velqon-container space-y-12">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <h3 className="font-serif text-2xl md:text-3xl text-[#fafafa]">
               Next In Archive
             </h3>
@@ -280,9 +280,27 @@ export default async function ProjectDetailPage({ params }: Props) {
           </div>
         </div>
       </section>
+    </>
+  );
+}
 
+export default function ProjectDetailPage({ params }: Props) {
+  return (
+    <main className="min-h-screen bg-[#08080a] text-[#fafafa]">
+      <Navbar />
+      <Suspense
+        fallback={
+          <div className="min-h-[80vh] flex flex-col items-center justify-center gap-4 text-[#fafafa]">
+            <div className="w-8 h-8 rounded-full border-2 border-[#c5a880]/20 border-t-[#c5a880] animate-spin" />
+            <span className="text-xs font-mono uppercase tracking-[0.28em] text-[#c5a880]">
+              Loading Architectural Case Study...
+            </span>
+          </div>
+        }
+      >
+        <ProjectDetailContent params={params} />
+      </Suspense>
       <Footer />
     </main>
   );
 }
-

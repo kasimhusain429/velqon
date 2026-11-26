@@ -1,18 +1,8 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
-import Link from "next/link";
-import {
-  ChevronLeft,
-  ChevronRight,
-  ArrowRight,
-  Compass,
-  RotateCcw,
-  Sparkles,
-  Layers,
-  ArrowUpRight,
-  Maximize2,
-} from "lucide-react";
+import { useState, useCallback } from "react";
+import { useRouter } from "next/navigation";
+import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import GalleryViewer3D from "./GalleryViewer3D";
 import ScrollWalkthrough3D from "./ScrollWalkthrough3D";
 import GalleryHeader from "./GalleryHeader";
@@ -34,29 +24,24 @@ export default function GalleryExperience({
   initialMode = "isometric",
   hideHeader = false,
 }: Props) {
-  // Current active floor
+  const router = useRouter();
   const [currentFloor, setCurrentFloor] = useState<GalleryFloor>(() => {
     return (
       galleryFloors.find((f) => f.slug === initialFloorSlug) || galleryFloors[0]
     );
   });
 
-  // Current view mode
   const [mode, setMode] = useState<"isometric" | "walkthrough">(initialMode);
-
-  // Selected hotspot for drawer
   const [activeHotspot, setActiveHotspot] = useState<GalleryHotspot | null>(null);
-
-  // Modals state
   const [locationsOpen, setLocationsOpen] = useState(false);
   const [materialsOpen, setMaterialsOpen] = useState(false);
 
-  // Floor index helper
   const currentIndex = galleryFloors.findIndex((f) => f.id === currentFloor.id);
-  const prevFloor = currentIndex > 0 ? galleryFloors[currentIndex - 1] : galleryFloors[galleryFloors.length - 1];
-  const nextFloor = currentIndex < galleryFloors.length - 1 ? galleryFloors[currentIndex + 1] : galleryFloors[0];
+  const prevFloor =
+    currentIndex > 0 ? galleryFloors[currentIndex - 1] : galleryFloors[galleryFloors.length - 1];
+  const nextFloor =
+    currentIndex < galleryFloors.length - 1 ? galleryFloors[currentIndex + 1] : galleryFloors[0];
 
-  // Sound effect
   const playSfx = useCallback((soundFile: string) => {
     try {
       const audio = new Audio(`/audio/${soundFile}`);
@@ -93,6 +78,7 @@ export default function GalleryExperience({
   if (mode === "walkthrough") {
     return (
       <ScrollWalkthrough3D
+        key={currentFloor.slug}
         currentFloor={currentFloor}
         onSelectFloor={handleSelectFloor}
         onExitToIsometric={handleExitWalkthrough}
@@ -101,8 +87,7 @@ export default function GalleryExperience({
   }
 
   return (
-    <div className="relative w-full h-screen min-h-[640px] max-h-[1080px] bg-[#08080a] text-[#fafafa] overflow-hidden select-none">
-      {/* 1. Full-bleed WebGL 3D Canvas */}
+    <div className="relative w-full h-[100dvh] min-h-[580px] max-h-[1080px] bg-[#08080a] text-[#fafafa] overflow-hidden select-none">
       <div className="absolute inset-0 z-0">
         <GalleryViewer3D
           currentFloor={currentFloor}
@@ -114,24 +99,18 @@ export default function GalleryExperience({
         />
       </div>
 
-      {/* 2. Architectural Framed Viewport Border */}
       <div className="absolute inset-3 sm:inset-5 border border-white/10 rounded-sm pointer-events-none z-20 transition-opacity duration-500" />
 
-      {/* 3. Global Luxury Gallery Header (omitted when global Navbar is present) */}
       {!hideHeader && (
         <GalleryHeader
-          onOpenContact={() => {
-            window.location.href = "/contact";
-          }}
+          onOpenContact={() => router.push("/contact")}
           onOpenMaterials={() => setMaterialsOpen(true)}
           onOpenLocations={() => setLocationsOpen(true)}
         />
       )}
 
-      {/* 4. Center Bottom Floor Carousel Controls (Isometric Mode) */}
       <div className="absolute bottom-12 sm:bottom-16 left-0 right-0 z-30 flex flex-col items-center justify-center px-4 pointer-events-none animate-fade-in">
         <div className="flex items-center justify-between w-full max-w-4xl px-4 pointer-events-auto">
-          {/* Previous Floor Button */}
           <button
             onClick={() => handleSelectFloor(prevFloor)}
             className="group flex items-center gap-2 text-xs md:text-sm font-mono tracking-[0.2em] uppercase text-[#fafafa] hover:text-[#c5a880] transition-all bg-[#0c0c10]/80 hover:bg-[#14141a] backdrop-blur-md px-4 py-2.5 rounded-full border border-white/15 shadow-lg hover:scale-105 cursor-pointer"
@@ -140,7 +119,6 @@ export default function GalleryExperience({
             <span className="hidden sm:inline">{prevFloor.name}</span>
           </button>
 
-          {/* Current Floor Title & Step Inside CTA */}
           <div className="flex flex-col items-center text-center max-w-md mx-2">
             <span className="text-[10px] md:text-xs font-mono tracking-[0.3em] uppercase text-[#c5a880] mb-1">
               Level {currentFloor.level}
@@ -152,7 +130,6 @@ export default function GalleryExperience({
               {currentFloor.tagline}
             </p>
 
-            {/* Step Inside Hero Button */}
             <button
               onClick={handleEnterWalkthrough}
               className="mt-5 px-8 py-3.5 bg-[#f7f7f5] hover:bg-[#c5a880] text-black rounded-full text-xs md:text-sm font-medium tracking-[0.25em] uppercase shadow-[0_10px_35px_rgba(255,255,255,0.15)] hover:shadow-[0_10px_35px_rgba(197,168,128,0.35)] transition-all duration-300 hover:scale-105 flex items-center gap-3 border border-white/20 group cursor-pointer"
@@ -162,7 +139,6 @@ export default function GalleryExperience({
             </button>
           </div>
 
-          {/* Next Floor Button */}
           <button
             onClick={() => handleSelectFloor(nextFloor)}
             className="group flex items-center gap-2 text-xs md:text-sm font-mono tracking-[0.2em] uppercase text-[#fafafa] hover:text-[#c5a880] transition-all bg-[#0c0c10]/80 hover:bg-[#14141a] backdrop-blur-md px-4 py-2.5 rounded-full border border-white/15 shadow-lg hover:scale-105 cursor-pointer"
@@ -173,43 +149,30 @@ export default function GalleryExperience({
         </div>
       </div>
 
-      {/* 7. Bottom Left Floor Selector Drawer */}
       <GalleryFloorSelector
         currentFloor={currentFloor}
         onSelectFloor={handleSelectFloor}
-        mode={mode}
       />
 
-      {/* 8. Bottom Right Ambient Audio Visualizer */}
       <GalleryAudioPlayer />
 
-      {/* 9. Slide-Over Specification Drawer (`modal-aside`) */}
       <GalleryAsideDrawer
         hotspot={activeHotspot}
         onClose={handleCloseDrawer}
         onOpenMaterials={() => setMaterialsOpen(true)}
-        onOpenContact={() => {
-          window.location.href = "/contact";
-        }}
+        onOpenContact={() => router.push("/contact")}
       />
 
-      {/* 10. Modals: Locations & Materials */}
       <LocationsModal
         isOpen={locationsOpen}
         onClose={() => setLocationsOpen(false)}
-        onSelectContact={() => {
-          window.location.href = "/contact";
-        }}
+        onSelectContact={() => router.push("/contact")}
       />
 
       <MaterialLibraryModal
         isOpen={materialsOpen}
         onClose={() => setMaterialsOpen(false)}
-        onRequestSample={(materialName) => {
-          console.log("Sample requested for:", materialName);
-        }}
       />
     </div>
   );
 }
-

@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { RotateCcw, Sun, Moon, Sparkles, Box, Info, Layers, Eye } from "lucide-react";
+import { RotateCcw, Box, Layers } from "lucide-react";
+import { disposeSceneResources } from "@/lib/threeDispose";
 
 interface ModelHotspot {
   name: string;
@@ -180,6 +181,7 @@ export default function Interactive3DExplorer() {
     return () => {
       window.removeEventListener("resize", handleResize);
       cancelAnimationFrame(animId);
+      disposeSceneResources(scene);
       renderer.dispose();
       if (container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);
@@ -271,31 +273,28 @@ export default function Interactive3DExplorer() {
           </span>
           <button
             onClick={() => applyLighting("warm")}
-            className={`px-2.5 py-1 text-[10px] tracking-[0.15em] rounded transition-colors uppercase ${
-              lightPreset === "warm"
-                ? "bg-[#c9a96e] text-black font-medium"
-                : "text-[#888888] hover:text-[#fafafa] bg-white/5"
-            }`}
+            className={`px-2.5 py-1 text-[10px] tracking-[0.15em] rounded transition-colors uppercase ${lightPreset === "warm"
+              ? "bg-[#c9a96e] text-black font-medium"
+              : "text-[#888888] hover:text-[#fafafa] bg-white/5"
+              }`}
           >
             Twilight 2700K
           </button>
           <button
             onClick={() => applyLighting("day")}
-            className={`px-2.5 py-1 text-[10px] tracking-[0.15em] rounded transition-colors uppercase ${
-              lightPreset === "day"
-                ? "bg-[#c9a96e] text-black font-medium"
-                : "text-[#888888] hover:text-[#fafafa] bg-white/5"
-            }`}
+            className={`px-2.5 py-1 text-[10px] tracking-[0.15em] rounded transition-colors uppercase ${lightPreset === "day"
+              ? "bg-[#c9a96e] text-black font-medium"
+              : "text-[#888888] hover:text-[#fafafa] bg-white/5"
+              }`}
           >
             Daylight 5000K
           </button>
           <button
             onClick={() => applyLighting("night")}
-            className={`px-2.5 py-1 text-[10px] tracking-[0.15em] rounded transition-colors uppercase ${
-              lightPreset === "night"
-                ? "bg-[#c9a96e] text-black font-medium"
-                : "text-[#888888] hover:text-[#fafafa] bg-white/5"
-            }`}
+            className={`px-2.5 py-1 text-[10px] tracking-[0.15em] rounded transition-colors uppercase ${lightPreset === "night"
+              ? "bg-[#c9a96e] text-black font-medium"
+              : "text-[#888888] hover:text-[#fafafa] bg-white/5"
+              }`}
           >
             Moody Indigo
           </button>
@@ -305,11 +304,10 @@ export default function Interactive3DExplorer() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setWireframe(!wireframe)}
-            className={`flex items-center gap-1.5 px-3 py-1 text-[10px] tracking-[0.2em] uppercase rounded border transition-colors ${
-              wireframe
-                ? "border-[#c9a96e] bg-[#c9a96e]/20 text-[#fafafa]"
-                : "border-white/10 text-[#888888] hover:text-[#fafafa]"
-            }`}
+            className={`flex items-center gap-1.5 px-3 py-1 text-[10px] tracking-[0.2em] uppercase rounded border transition-colors ${wireframe
+              ? "border-[#c9a96e] bg-[#c9a96e]/20 text-[#fafafa]"
+              : "border-white/10 text-[#888888] hover:text-[#fafafa]"
+              }`}
           >
             <Layers className="w-3 h-3" />
             <span>{wireframe ? "Wireframe" : "Shaded"}</span>
@@ -331,7 +329,7 @@ export default function Interactive3DExplorer() {
         <span className="text-[9px] tracking-[0.2em] text-[#737373] uppercase text-right mb-1">
           Architectural Features
         </span>
-        {hotspots.map((item, idx) => (
+        {hotspots.map((item) => (
           <button
             key={item.name}
             onClick={() => {
@@ -342,11 +340,10 @@ export default function Interactive3DExplorer() {
                 controlsRef.current.update();
               }
             }}
-            className={`text-right text-[10px] px-2.5 py-1.5 rounded transition-all backdrop-blur-md border ${
-              selectedHotspot?.name === item.name
-                ? "bg-[#c9a96e] text-black border-[#c9a96e] font-medium"
-                : "bg-black/60 text-[#a3a3a3] hover:text-white border-white/10"
-            }`}
+            className={`text-right text-[10px] px-2.5 py-1.5 rounded transition-all backdrop-blur-md border ${selectedHotspot?.name === item.name
+              ? "bg-[#c9a96e] text-black border-[#c9a96e] font-medium"
+              : "bg-black/60 text-[#a3a3a3] hover:text-white border-white/10"
+              }`}
           >
             {item.name}
           </button>
